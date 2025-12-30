@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RightDoctor - Person Management</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header-flex">
+            <h1>Person Directory</h1>
+            <a href="/person/new" class="btn">+ Add Person</a>
+        </div>
+
+        <% if (people.length === 0) { %>
+            <div style="text-align: center; padding: 40px; color: #6b7280;">
+                <p>No people found. Click "Add Person" to get started.</p>
+            </div>
+        <% } else { %>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Mobile</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% people.forEach(function(person) { %>
+                        <tr>
+                            <td><%= person.name %></td>
+                            <td><%= person.age %></td>
+                            <td><span class="badge"><%= person.gender %></span></td>
+                            <td><%= person.mobile %></td>
+                            <td class="actions">
+                                <a href="/person/<%= person._id %>/edit" class="btn btn-sm btn-secondary">Edit</a>
+                                <a href="/person/<%= person._id %>/delete" class="btn btn-sm btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        <% } %>
+    </div>
+</body>
+</html>

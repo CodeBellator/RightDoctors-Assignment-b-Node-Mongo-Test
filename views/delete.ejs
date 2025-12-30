@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Person - RightDoctor</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <a href="/person" class="back-link">← Back to List</a>
+        <h1>Confirm Deletion</h1>
+
+        <div
+            style="background: #fee2e2; border: 1px solid #ef4444; color: #991b1b; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+            <p style="margin-bottom: 20px;">Are you sure you want to delete the entry for <strong>
+                    <%= person.name %>
+                </strong>?</p>
+            <p>This action cannot be undone.</p>
+        </div>
+
+        <form action="/person/<%= person._id %>?_method=DELETE" method="POST">
+            <button type="submit" class="btn btn-danger">Yes, Delete This Person</button>
+            <a href="/person" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+        </form>
+    </div>
+</body>
+
+</html>
